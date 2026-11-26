@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#1c1240"/><stop offset=".6" stop-color="#0a0818"/><stop offset="1" stop-color="#04040b"/></radialGradient>
+<radialGradient id="sun" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#fff4d0"/><stop offset=".35" stop-color="#ffb447"/><stop offset=".75" stop-color="#ff5a2a"/><stop offset="1" stop-color="#b81f14"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff6a32" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a32" stop-opacity="0"/></radialGradient>
+<radialGradient id="p1" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#e6f6ff"/><stop offset="1" stop-color="#3d8be0"/></radialGradient>
+<radialGradient id="p2" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffd9e6"/><stop offset="1" stop-color="#e0457a"/></radialGradient>
+</defs>
+<rect width="512" height="512" rx="112.64" fill="url(#bg)"/><circle cx="61" cy="92" r="2.0" fill="#fff" opacity="0.8"/><circle cx="420" cy="72" r="2.0" fill="#fff" opacity="0.7"/><circle cx="102" cy="410" r="2.0" fill="#fff" opacity="0.6"/><circle cx="451" cy="369" r="2.0" fill="#fff" opacity="0.8"/><circle cx="307" cy="51" r="2.0" fill="#fff" opacity="0.5"/><circle cx="51" cy="256" r="2.0" fill="#fff" opacity="0.5"/><circle cx="461" cy="205" r="2.0" fill="#fff" opacity="0.6"/><circle cx="230" cy="461" r="2.0" fill="#fff" opacity="0.6"/>
+<circle cx="256.0" cy="256.0" r="114.3" fill="none" stroke="#aab0ff" stroke-opacity=".25" stroke-width="3.1"/>
+<circle cx="256.0" cy="256.0" r="184.3" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="7.2"/>
+<circle cx="256.0" cy="256.0" r="184.3" fill="none" stroke="#ff3b2f" stroke-width="11.3" stroke-linecap="round" stroke-dasharray="416.9 1158.1" transform="rotate(-90 256.0 256.0)"/>
+<circle cx="256.0" cy="256.0" r="122.9" fill="url(#glow)"/>
+<circle cx="256.0" cy="256.0" r="66.6" fill="url(#sun)"/>
+<circle cx="152.4" cy="207.7" r="17.9" fill="url(#p1)"/>
+<circle cx="397.2" cy="374.5" r="23.0" fill="url(#p2)"/>
+</svg>
