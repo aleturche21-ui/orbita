@@ -614,7 +614,23 @@ b.open{background:#ff6a5d}b.ok{background:var(--ok)}b.exm{background:var(--warn)
 #ev-form input[type=date],#ev-form input[type=time]{color-scheme:dark;min-width:0}
 #ev-form input:disabled{opacity:.35}
 .ev-times{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ev-allday{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer;margin-top:-4px}
+.ev-checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;padding:4px 0}
+.ev-kind{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ev-kind label,.ev-days label{position:relative;cursor:pointer}
+.ev-kind input,.ev-days input{position:absolute;opacity:0;inset:0}
+.ev-kind span,.ev-days span{display:grid;place-items:center;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:13px;font-weight:700}
+.ev-kind input:checked+span,.ev-days input:checked+span{background:var(--grad);border-color:transparent;color:#fff}
+.ev-kind .k-lesson input:checked+span{background:#1a6dff}
+.ev-kind input:focus-visible+span,.ev-days input:focus-visible+span{outline:2px solid var(--text)}
+.ev-repbox{grid-column:1/-1;display:grid;gap:12px}
+.ev-repbox[hidden]{display:none}
+.ev-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ev-days span{font-size:12px}
+.modal:has(#ev-form){padding:24px 26px}
+.modal:has(#ev-form) .modal-head{margin-bottom:14px}
+.modal:has(#ev-form) .modal-foot{margin-top:18px}
+#ev-form{gap:12px}
+.ev-allday{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer}
 .ev-allday input{width:18px;height:18px;accent-color:#ff6a3d;color-scheme:dark}
 .ev-err{grid-column:1/-1;color:var(--bad);font-size:14px;font-weight:600}
 .ev-err:empty{display:none}
@@ -626,7 +642,30 @@ b.open{background:#ff6a5d}b.ok{background:var(--ok)}b.exm{background:var(--warn)
 .dp-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dp-nav .btn svg{width:17px;height:17px}
 .dp-nav .tl-seg{width:auto}
-main .card.dayp{padding:16px 18px;margin-bottom:18px;max-width:900px}
+.pl-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-bottom:18px;align-items:start}
+main .card.dayp{padding:16px 18px}
+main .card.st{padding:16px 18px}
+.st summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer}
+.st summary::-webkit-details-marker{display:none}
+.st summary div{flex:1;min-width:0}
+.st summary b{display:block;font-size:17px}
+.st summary small{font-size:13px;color:var(--muted)}
+.st-tot{font-size:13px;color:var(--muted);white-space:nowrap}
+.st-tot strong{font-size:22px;color:var(--text)}
+.st summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+.st[open] summary::after{transform:rotate(180deg)}
+.st-row{margin-top:14px}
+.st-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
+.st-h b{display:flex;align-items:center;gap:8px;min-width:0}
+.st-h b i{width:9px;height:9px;border-radius:50%;flex:none}
+.st-h b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-n{flex:none;font-size:13px;color:var(--muted)}
+.st-n strong{color:var(--text);font-size:14px}
+.st-bar{height:7px;margin-top:6px;border-radius:99px;background:rgba(127,127,150,.22);overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:99px}
+.st-row small{display:block;margin-top:5px;font-size:12px;color:var(--muted)}
+.st-row small.warn{color:var(--warn)}
+.st-empty{margin-top:12px;font-size:13px;color:var(--muted)}
 .dayp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .dayp-h b{display:block;font-size:17px}
 .dayp-h span{font-size:13px;color:var(--muted)}
@@ -684,6 +723,10 @@ main .card.tl{padding:10px 12px 16px;--hh:48px}
 .ev-exam,.tl-chip.exam{--c:#ffc24d;border:1px dashed rgba(255,194,77,.9);border-left:4px solid var(--c)}
 .tl-now{position:absolute;left:0;right:0;height:2px;background:#ff3b2f;z-index:3;pointer-events:none}
 .tl-now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#ff3b2f}
+.ev.lesson,.tl-chip.lesson{background:#1a6dff;border-left-color:#a8ccff}
+.ev.lesson b,.tl-chip.lesson b,.ev.lesson small{color:#fff}
+.ev.lesson .check,.tl-chip.lesson .check{border-color:#fff}
+.ev-rid{margin-left:6px;font-size:12px;opacity:.75}
 .tl-week .ev,.tl-week .tl-chip{gap:5px;padding-left:4px;padding-right:3px}
 .tl-week .ev .check,.tl-week .tl-chip .check{width:16px;height:16px;border-width:1.5px}
 .tl-week .ev .check svg,.tl-week .tl-chip .check svg{width:10px;height:10px}
@@ -1140,7 +1183,7 @@ const VIEWS = [
   { id: 'settings', label: 'Impostazioni', short: 'Profilo', icon: 'gear' },
 ];
 function renderNav() {
-  const open = S.todos.filter((t) => !t.done && t.due && t.due <= todayISO()).length;
+  const open = S.todos.filter((t) => !t.done && t.due && (t.due === todayISO() || (t.due < todayISO() && carries(t)))).length;
   const up = S.exams.filter((e) => daysTo(e.date) >= 0).length;
   const badge = (id) => (id === 'todo' && open ? `<span class="badge">${open}</span>` : id === 'appelli' && up ? `<span class="badge">${up}</span>` : '');
   document.getElementById('nav').innerHTML = VIEWS.map((v) => `<button class="nav-btn ${ui.view === v.id ? 'active' : ''}" data-go="${v.id}">${ICON[v.icon]}${v.label}${badge(v.id)}</button>`).join('');
@@ -1546,11 +1589,28 @@ const toMin = (v) => { const [h, m] = v.split(':').map(Number); return h * 60 + 
 const pad2 = (n) => String(n).padStart(2, '0');
 const hhmm = (m) => `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
 const plusMin = (v, n) => hhmm(Math.min(toMin(v) + n, 23 * 60 + 59));
+const minutesOf = (t) => {
+  if (!isTime(t.time)) return 0;
+  const from = toMin(t.time), to = isTime(t.end) ? toMin(t.end) : 0;
+  return to > from ? to - from : Math.min(60, 1440 - from);
+};
+const fmtDur = (m) => { const h = Math.floor(m / 60), r = m % 60; return !h ? `${r} min` : r ? `${h} h ${r}` : `${h} h`; };
+// "svuota completate" non tocca cio che serve a contare le ore
+const clearable = (t) => t.done && (!t.due || t.due < todayISO()) && !(t.courseId && minutesOf(t));
+const weekdayIdx = (iso) => (parse(iso).getDay() + 6) % 7; // 0 = lunedi
+function repeatDates(from, days, until) {
+  const out = [], last = until < shiftISO(from, 366) ? until : shiftISO(from, 366);
+  for (let k = from; k <= last; k = shiftISO(k, 1)) if (days.includes(weekdayIdx(k))) out.push(k);
+  return out;
+}
+
 function nextHour(iso) {
   const h = iso === todayISO() ? Math.min(22, Math.max(7, new Date().getHours() + 1)) : 9;
   return `${pad2(h)}:00`;
 }
-const lateTasks = () => S.todos.filter((t) => !t.done && t.due && t.due < todayISO()).sort((a, b) => a.due.localeCompare(b.due));
+// lezioni ed eventi che si ripetono non si possono "recuperare": non finiscono tra gli arretrati
+function carries(t) { return !t.rid && t.kind !== 'lesson'; }
+const lateTasks = () => S.todos.filter((t) => !t.done && t.due && t.due < todayISO() && carries(t)).sort((a, b) => a.due.localeCompare(b.due));
 function planItem(t, opt = {}) {
   const c = course(t.courseId), today = todayISO();
   const early = !t.due || t.due < today;
@@ -1669,14 +1729,15 @@ function evBlock(x, h0) {
     return `<div class="ev ev-exam ${size}" style="${pos}"><button type="button" class="ev-txt" data-edit-exam="${x.ex.id}" title="Appello: ${esc(name)}"><b>Appello · ${esc(name)}</b><small>${hhmm(x.s)}${x.ex.place ? ' · ' + esc(x.ex.place) : ''}</small></button></div>`;
   }
   const t = x.t, c = course(t.courseId), when = `${hhmm(x.s)} – ${hhmm(x.e)}`;
-  return `<div class="ev ${t.done ? 'done' : ''} ${size}" style="${pos};--c:${esc(c?.color || '#ff6a3d')}">
-    ${toggleBtn(t)}<button type="button" class="ev-txt" data-task="${t.id}" title="${esc(t.text)} · ${when}"><b>${esc(t.text)}</b><small>${hhmm(x.s)}<span class="ev-more"> – ${hhmm(x.e)}${c ? ' · ' + esc(c.name) : ''}</span></small></button></div>`;
+  const lesson = t.kind === 'lesson';
+  return `<div class="ev ${lesson ? 'lesson' : ''} ${t.done ? 'done' : ''} ${size}" style="${pos};--c:${esc(c?.color || '#ff6a3d')}">
+    ${toggleBtn(t)}<button type="button" class="ev-txt" data-task="${t.id}" title="${esc(t.text)} · ${when}"><b>${esc(t.text)}</b><small>${t.rid ? '↻ ' : ''}${lesson ? '<span class="ev-more">Lezione · </span>' : ''}${hhmm(x.s)}<span class="ev-more"> – ${hhmm(x.e)}${c ? ' · ' + esc(c.name) : ''}</span></small></button></div>`;
 }
 
 function freeChip(x) {
   if (x.ex) return `<button type="button" class="tl-chip exam" data-edit-exam="${x.ex.id}"><b>Appello · ${esc(course(x.ex.courseId)?.name || 'Esame')}</b></button>`;
   const t = x.t, c = course(t.courseId);
-  return `<div class="tl-chip ${t.done ? 'done' : ''}" style="--c:${esc(c?.color || '#ff6a3d')}">${toggleBtn(t)}<button type="button" class="ev-txt" data-task="${t.id}" title="${esc(t.text)}"><b>${esc(t.text)}</b></button></div>`;
+  return `<div class="tl-chip ${t.kind === 'lesson' ? 'lesson' : ''} ${t.done ? 'done' : ''}" style="--c:${esc(c?.color || '#ff6a3d')}">${toggleBtn(t)}<button type="button" class="ev-txt" data-task="${t.id}" title="${esc(t.text)}"><b>${esc(t.text)}</b>${t.rid ? '<span class="ev-rid">↻</span>' : ''}</button></div>`;
 }
 
 const nowOffset = (h0) => { const n = new Date(); return (n.getHours() * 60 + n.getMinutes() - h0 * 60) / 60; };
@@ -1710,24 +1771,67 @@ function calendar(day, mode, week) {
   </div>`;
 }
 
+const sum = (list) => list.reduce((a, t) => a + minutesOf(t), 0);
+function studyOpen() {
+  if (ui.st !== undefined) return ui.st;
+  try { const v = localStorage.getItem('orbita-ore'); if (v) return v === '1'; } catch (e) {}
+  return !narrow.matches;
+}
+document.addEventListener('toggle', (ev) => {
+  if (!ev.target.classList?.contains('st')) return;
+  ui.st = ev.target.open;
+  try { localStorage.setItem('orbita-ore', ui.st ? '1' : '0'); } catch (e) {}
+}, true);
+
+function studyCard(week) {
+  const today = todayISO(), now = week.includes(today);
+  const rows = S.courses.map((c) => {
+    const inWeek = S.todos.filter((t) => t.courseId === c.id && week.includes(t.due));
+    const study = inWeek.filter((t) => t.kind !== 'lesson');
+    const ex = S.exams.filter((e) => e.courseId === c.id && e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
+    return {
+      c, ex, plan: sum(study), done: sum(study.filter((t) => t.done)), lessons: sum(inWeek.filter((t) => t.kind === 'lesson')),
+      days: ex ? daysTo(ex.date) : null,
+      ahead: ex ? sum(S.todos.filter((t) => t.courseId === c.id && t.kind !== 'lesson' && !t.done && t.due >= today && t.due <= ex.date)) : 0,
+    };
+  }).filter((r) => r.plan || r.lessons || (r.ex && r.days <= 45 && r.c.status !== 'done'))
+    .sort((a, b) => (a.ex ? a.days : 999) - (b.ex ? b.days : 999) || b.plan - a.plan);
+  const plan = rows.reduce((a, r) => a + r.plan, 0), done = rows.reduce((a, r) => a + r.done, 0);
+  const short = (k) => `${parse(k).getDate()} ${MONTHS[parse(k).getMonth()]}`;
+  const label = now ? 'Questa settimana' : `${short(week[0])} – ${short(week[6])}`;
+  const row = (r) => {
+    const when = !r.ex ? '' : r.days === 0 ? 'Appello oggi' : r.days === 1 ? 'Appello domani' : `Appello tra ${r.days} giorni`;
+    const ahead = !r.ex ? '' : r.ahead ? `ancora ${fmtDur(r.ahead)} di studio in programma` : 'nessuno studio in programma';
+    const note = [when, ahead, r.lessons ? `lezioni ${fmtDur(r.lessons)}` : ''].filter(Boolean).join(' · ');
+    return `<div class="st-row">
+      <div class="st-h"><b><i style="background:${esc(r.c.color)}"></i><span>${esc(r.c.name)}</span></b><span class="st-n"><strong>${fmtDur(r.done)}</strong> / ${fmtDur(r.plan)}</span></div>
+      <div class="st-bar"><i style="width:${r.plan ? Math.round((r.done / r.plan) * 100) : 0}%;background:${esc(r.c.color)}"></i></div>
+      ${note ? `<small class="${r.ex && !r.ahead && r.days > 0 && r.days <= 14 ? 'warn' : ''}">${note}</small>` : ''}</div>`;
+  };
+  return `<details class="card st" ${studyOpen() ? 'open' : ''}>
+    <summary><div><b>Ore di studio</b><small>${label}</small></div><span class="st-tot"><strong>${fmtDur(done)}</strong> / ${fmtDur(plan)}</span></summary>
+    ${rows.length ? rows.map(row).join('') : '<p class="st-empty">Metti la materia agli eventi del calendario: qui vedi le ore fatte.</p>'}
+  </details>`;
+}
+
 function viewTodo() {
   const today = todayISO(), day = ui.day || today, mode = calMode(), week = weekDays(day);
   const undated = S.todos.filter((t) => !t.due).sort((a, b) => a.done - b.done);
   const open = S.todos.filter((t) => !t.done && week.includes(t.due)).length;
-  const old = S.todos.filter((t) => t.done && (!t.due || t.due < today)).length;
+  const old = S.todos.filter(clearable).length;
   const short = (k) => `${parse(k).getDate()} ${MONTHS[parse(k).getMonth()]}`;
   const range = mode === 'week' ? `${short(week[0])} – ${short(week[6])}` : parse(day).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
   const unit = mode === 'week' ? 'Settimana' : 'Giorno';
   return `
   <div class="page-head">
-    <div><div class="eyebrow">${range} · ${open} da fare in settimana</div><h1>I tuoi <em>giorni</em></h1></div>
+    <div><div class="eyebrow">${range} · ${open} da fare</div><h1>I tuoi <em>giorni</em></h1></div>
     <div class="dp-nav">
       <div class="seg tl-seg">${[['day', 'Giorno'], ['week', 'Settimana']].map(([k, l]) => `<button type="button" class="${mode === k ? 'on' : ''}" data-pmode="${k}">${l}</button>`).join('')}</div>
       <button type="button" class="btn btn-ghost" data-pstep="-1" aria-label="${unit} prima">${ICON.left}</button><button type="button" class="btn btn-ghost" data-pday="${today}">Oggi</button><button type="button" class="btn btn-ghost" data-pstep="1" aria-label="${unit} dopo">${ICON.right}</button>
       <button type="button" class="btn btn-primary dp-new" data-newev="${day}">${ICON.plus}Nuovo</button>
     </div>
   </div>
-  ${dayProgress()}
+  <div class="pl-top">${dayProgress()}${studyCard(week)}</div>
   ${(mode === 'week' ? week.includes(today) : day === today) ? lateBlock(lateTasks()) : ''}
   ${calendar(day, mode, week)}
   <div class="card tl-undated">
@@ -1743,27 +1847,58 @@ function eventModal(t, preset = {}) {
   const isNew = !t;
   t = t || { id: '', text: '', courseId: '', due: preset.date || '', time: preset.time || '', end: '' };
   const allday = !isTime(t.time) && (!isNew || preset.time === '');
+  const base = t.due || todayISO(), series = !isNew && !!t.rid, lesson = t.kind === 'lesson';
   const from = isTime(t.time) ? pad2(Math.floor(toMin(t.time) / 60)) + ':' + pad2(toMin(t.time) % 60) : nextHour(t.due || todayISO());
   const to = isTime(t.end) && toMin(t.end) > toMin(from) ? t.end : plusMin(from, 60);
   openModal(`
     <div class="modal-head"><h3>${isNew ? 'Nuovo evento' : 'Modifica evento'}</h3><button class="icon-btn" data-close aria-label="Chiudi">${ICON.x}</button></div>
     <form id="ev-form" class="form-grid" data-id="${t.id}" data-dur="${toMin(to) - toMin(from) || 60}">
       <div class="field full"><label>Cosa devi fare</label><input class="input" name="text" maxlength="200" required autocomplete="off" placeholder="Es. Studio Disegno" value="${esc(t.text)}" /></div>
-      <div class="field full"><label>Giorno</label><input class="input" type="date" name="due" value="${esc(t.due || '')}" /></div>
+      <div class="ev-kind" role="radiogroup" aria-label="Tipo">
+        <label><input type="radio" name="kind" value="" ${lesson ? '' : 'checked'} /><span>Attività</span></label>
+        <label class="k-lesson"><input type="radio" name="kind" value="lesson" ${lesson ? 'checked' : ''} /><span>Lezione</span></label>
+      </div>
+      <div class="field"><label>Materia</label><select class="input" name="courseId"><option value="">Nessuna materia</option>${S.courses.filter((c) => c.status !== 'done' || c.id === t.courseId).map((c) => `<option value="${c.id}" ${c.id === t.courseId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>Giorno</label><input class="input" type="date" name="due" value="${esc(t.due || '')}" /></div>
       <div class="ev-times">
         <div class="field"><label>Dalle</label><input class="input" type="time" name="time" value="${from}" ${allday ? 'disabled' : ''} /></div>
         <div class="field"><label>Alle</label><input class="input" type="time" name="end" value="${esc(to)}" ${allday ? 'disabled' : ''} /></div>
       </div>
-      <label class="ev-allday"><input type="checkbox" name="allday" ${allday ? 'checked' : ''} /> Senza orario</label>
-      <div class="field full"><label>Materia</label><select class="input" name="courseId"><option value="">Nessuna materia</option>${S.courses.filter((c) => c.status !== 'done' || c.id === t.courseId).map((c) => `<option value="${c.id}" ${c.id === t.courseId ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div class="ev-checks">
+        <label class="ev-allday"><input type="checkbox" name="allday" ${allday ? 'checked' : ''} /> Senza orario</label>
+        ${series ? '' : '<label class="ev-allday"><input type="checkbox" name="repeat" /> Ripeti ogni settimana</label>'}
+      </div>
+      ${series ? `<div class="field full"><label>↻ Si ripete: cosa cambiare o eliminare</label><select class="input" name="scope"><option value="one">Solo questo evento</option><option value="next">Questo e tutti i successivi</option></select></div>`
+    : `<div class="ev-repbox" hidden>
+        <div class="ev-days" role="group" aria-label="Giorni della settimana">${['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'].map((l, i) => `<label><input type="checkbox" name="wd" value="${i}" ${i === weekdayIdx(base) ? 'checked' : ''} /><span>${l}</span></label>`).join('')}</div>
+        <div class="field"><label>Fino al</label><input class="input" type="date" name="until" value="${shiftISO(base, 56)}" /></div>
+      </div>`}
       <p class="ev-err" role="alert"></p>
     </form>
     <div class="modal-foot">${isNew ? '' : `<button class="btn btn-danger" data-del-task="${t.id}">${ICON.trash}Elimina</button>`}<span class="spacer"></span><button class="btn btn-ghost" data-close>Annulla</button><button class="btn btn-primary" type="submit" form="ev-form">${ICON.check}${isNew ? 'Aggiungi' : 'Salva'}</button></div>
   `);
+  nameRule(document.getElementById('ev-form'));
+}
+
+// per una lezione con la materia scelta il nome si puo lasciare vuoto
+function nameRule(f) {
+  const free = f.elements.kind.value === 'lesson' && !!f.elements.courseId.value;
+  f.elements.text.required = !free;
+  f.elements.text.placeholder = free ? 'Facoltativo: uso il nome della materia' : 'Es. Studio Disegno';
 }
 
 document.addEventListener('change', (ev) => {
   const f = ev.target.closest?.('#ev-form'); if (!f) return;
+  nameRule(f);
+  if (ev.target.name === 'repeat') f.querySelector('.ev-repbox').hidden = !ev.target.checked;
+  if (ev.target.name === 'wd') f.dataset.wd = '1';
+  if (ev.target.name === 'until') f.dataset.until = '1';
+  if (ev.target.name === 'due' && f.elements.due.value > '2000' && f.elements.until) {
+    // finche non li tocchi, giorni e data di fine seguono il giorno scelto
+    const d = f.elements.due.value;
+    if (!f.dataset.wd) f.querySelectorAll('[name=wd]').forEach((b) => (b.checked = +b.value === weekdayIdx(d)));
+    if (!f.dataset.until) f.elements.until.value = shiftISO(d, 56);
+  }
   const { time, end, allday } = f.elements, name = ev.target.name;
   if (name === 'allday') time.disabled = end.disabled = allday.checked;
   if (name === 'time' && time.value) end.value = plusMin(time.value, +f.dataset.dur || 60); // la durata resta uguale
@@ -1965,8 +2100,11 @@ document.addEventListener('click', (ev) => {
   if (d.task) { const t = S.todos.find((x) => x.id === d.task); return t ? eventModal(t) : rerender(); }
   if (d.move) { const t = S.todos.find((x) => x.id === d.move); if (!t) return rerender(); t.due = d.to; save(); rerender(); return toast(`Spostata a ${dayName(d.to).toLowerCase()}`); }
   if (d.delTask) {
-    if (!confirm('Eliminare questa attività?')) return;
-    S.todos = S.todos.filter((x) => x.id !== d.delTask); save(); closeModal(); rerender(); return toast('Attività eliminata');
+    const t = S.todos.find((x) => x.id === d.delTask); if (!t) { closeModal(); return rerender(); }
+    const next = !!t.rid && document.querySelector('#ev-form [name=scope]')?.value === 'next';
+    if (!confirm(next ? 'Eliminare questo evento e tutti i successivi?' : 'Eliminare questo evento?')) return;
+    S.todos = S.todos.filter((x) => (next ? !(x.rid === t.rid && x.due >= t.due) : x.id !== t.id));
+    save(); closeModal(); rerender(); return toast(next ? 'Eventi eliminati' : 'Evento eliminato');
   }
   if (d.edit) return courseModal(course(d.edit));
   if (d.filter) { ui.filter = d.filter; return rerender(); }
@@ -2024,8 +2162,8 @@ document.addEventListener('click', (ev) => {
     case 'add-exam': return examModal();
     case 'theme': { const order = ['dark', 'light', 'sakura']; S.profile.theme = order[(order.indexOf(S.profile.theme || 'dark') + 1) % 3]; save(); return rerender(); }
     case 'clear-done':
-      if (!confirm('Cancellare le attività completate dei giorni passati e quelle senza data?')) return;
-      S.todos = S.todos.filter((t) => !(t.done && (!t.due || t.due < todayISO()))); save(); return rerender();
+      if (!confirm('Cancellare le attività completate vecchie? Le ore di studio e le lezioni con materia restano.')) return;
+      S.todos = S.todos.filter((t) => !clearable(t)); save(); return rerender();
     case 'carry-over': { const t = todayISO(); lateTasks().forEach((x) => (x.due = t)); save(); rerender(); return toast('Spostate a oggi'); }
     case 'export': {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
@@ -2111,16 +2249,43 @@ document.addEventListener('submit', async (ev) => {
     save(); rerender(); document.querySelector(`.plan-add[data-date="${date}"] input[name=text]`)?.focus({ preventScroll: true }); toast('Aggiunta');
   }
   if (f.id === 'ev-form') {
-    const text = fd.text.trim(); if (!text) return;
-    const due = fd.due || '';
+    const fail = (m) => { f.querySelector('.ev-err').textContent = m; };
+    const kind = fd.kind || '', due = fd.due || '';
+    const text = fd.text.trim() || (kind === 'lesson' ? course(fd.courseId)?.name || '' : '');
+    if (!text) return fail('Scrivi cosa devi fare.');
     const time = !due || fd.allday ? '' : fd.time || '';
     const end = time ? fd.end || plusMin(time, 60) : '';
-    if (time && toMin(end) <= toMin(time)) { f.querySelector('.ev-err').textContent = 'La fine deve essere dopo l’inizio.'; return; }
-    const data = { text, due, time, end, courseId: fd.courseId };
+    if (time && toMin(end) <= toMin(time)) return fail('La fine deve essere dopo l’inizio.');
+    const data = { text, due, time, end, courseId: fd.courseId, kind };
     const t = S.todos.find((x) => x.id === f.dataset.id);
-    if (t) Object.assign(t, data); else S.todos.push({ id: uid(), ...data, done: false });
-    if (due) ui.day = due === todayISO() ? null : due;
-    save(); closeModal(); rerender(); toast(t ? 'Salvato' : 'Evento aggiunto');
+    const repeat = !!fd.repeat && !t?.rid;
+    let dates = [];
+    if (repeat) {
+      const days = new FormData(f).getAll('wd').map(Number);
+      if (!due) return fail('Scegli il giorno da cui iniziare.');
+      if (!days.length) return fail('Scegli almeno un giorno della settimana.');
+      if (!fd.until || fd.until < due) return fail('La data “Fino al” deve venire dopo il giorno di inizio.');
+      dates = repeatDates(due, days, fd.until);
+      if (!dates.length) return fail('Fino a quella data non capita nessuno dei giorni scelti.');
+    }
+    let msg = t ? 'Salvato' : 'Evento aggiunto';
+    if (t && t.rid && fd.scope === 'next') {
+      if (!due) return fail('Per tutti i successivi serve un giorno.');
+      const first = t.due, shift = Math.round((parse(due) - parse(first)) / 864e5);
+      S.todos.filter((x) => x.rid === t.rid && x.due >= first).forEach((x) => Object.assign(x, data, { due: shiftISO(x.due, shift) }));
+      msg = 'Salvati questo e i successivi';
+    } else if (t) {
+      Object.assign(t, data); if (!due) delete t.rid;
+    } else if (!repeat) S.todos.push({ id: uid(), ...data, done: false });
+    if (repeat) {
+      const rid = uid();
+      if (t) { t.rid = rid; dates = dates.filter((k) => k !== t.due); }
+      dates.forEach((k) => S.todos.push({ id: uid(), ...data, due: k, rid, done: false }));
+      msg = `Si ripete: ${dates.length + (t ? 1 : 0)} eventi`;
+    }
+    const show = repeat && !t ? dates[0] : due;
+    if (show) ui.day = show === todayISO() ? null : show;
+    save(); closeModal(); rerender(); toast(msg);
   }
   if (f.id === 'profile-form') {
     S.profile = { ...S.profile, name: fd.name.trim(), degree: fd.degree.trim(), totalCfu: Math.max(1, +fd.totalCfu || 180), theme: 'orbita' };
