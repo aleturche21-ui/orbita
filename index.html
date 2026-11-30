@@ -561,28 +561,29 @@ textarea.input{resize:vertical;min-height:80px}
 }
 
 /* ---------- Planner ---------- */
-.dp{margin-bottom:34px;padding:26px;max-width:900px}
-[data-theme="orbita"] .card.dp{border-color:rgba(255,100,70,.38)}
-.dp::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#ff3b2f,#ff8a3d 55%,#a98bff)}
-.dp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.dp .dp-title{font-size:32px;line-height:1.1;letter-spacing:-.8px;margin-top:8px}
-.dp-date{color:var(--muted);font-size:14px;margin-top:4px}
-.dp-score{text-align:right;flex:none}
-.dp-score b{font-family:'Titillium Web',sans-serif;font-style:italic;font-weight:900;font-size:46px;line-height:.95}
-.dp-score b small{font-size:22px;color:var(--muted)}
-.dp-score span{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
-.dp-week{display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr)) 36px;gap:6px;margin:18px 0 10px}
-.dp-arrow{display:grid;place-items:center;border-radius:12px;color:var(--muted)}
-.dp-arrow:hover{background:var(--surface-3);color:var(--text)}
-.dp-arrow svg{width:18px;height:18px}
-.dp-d{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 5px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);min-width:0}
-.dp-d span{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.dp-d b{font-size:18px}
-.dp-d i{font-style:normal;font-size:11px;font-weight:700;line-height:14px;height:14px;color:var(--warn)}
-.dp-d.today b{color:#ff7a6e}
-.dp-d.full i{color:var(--ok)}
-.dp-d.sel{background:var(--grad);border-color:transparent}
-.dp-d.sel span,.dp-d.sel b,.dp-d.sel i{color:#fff}
+.ob{grid-template-areas:"l p" "l r";grid-template-rows:auto 1fr;column-gap:28px;row-gap:16px}
+.ob-l{grid-area:l}.ob-r{grid-area:r}.ob-p{grid-area:p;min-width:0;perspective:1800px;padding-top:6px}
+.ob-r{padding-top:0}
+.ob-p .card.mp{padding:12px 14px;transform:rotateY(-7deg);transform-origin:left center;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ob-p .card.mp:hover,.ob-p .card.mp:focus-within{transform:none}
+.mp-h{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left}
+.mp-sum{font-size:12px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-go{font-size:12px;font-weight:700;flex:none}
+.mc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:9px}
+.mc-d{height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;border:1px solid transparent;background:rgba(255,255,255,.05);min-width:0;padding:0}
+.mc-d:hover{border-color:var(--text)}
+.mc-d small{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);line-height:1.2}
+.mc-d span{font-size:15px;font-weight:700;line-height:1.2}
+.mc-d i{display:flex;gap:3px;height:5px}
+.mc b{width:5px;height:5px;border-radius:50%;display:inline-block}
+b.open{background:#ff6a5d}b.ok{background:var(--ok)}b.exm{background:var(--warn)}
+.mc-d.ex{border-color:rgba(255,194,77,.8);background:rgba(255,194,77,.16)}
+.mc-d.today{background:var(--grad)}
+.mc-d.today small,.mc-d.today span{color:#fff}
+.mc-d.today b.open{background:#fff}
+.mp-next{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;margin-top:9px;font-size:13px;font-weight:600;min-width:0}
+.mp-next em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#ff7a6e;flex:none}
+.mp-next span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dp-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);margin-top:8px}
 .dp-item .check{width:28px;height:28px;border-radius:9px;padding:0}
 .dp-item .check svg{width:16px;height:16px}
@@ -614,14 +615,24 @@ textarea.input{resize:vertical;min-height:80px}
 .dp-late{margin-top:16px;padding:12px;border:1px dashed rgba(255,194,77,.6);border-radius:16px;max-width:900px}
 .dp-late-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--warn)}
 .dp-late-h .btn{padding:8px 12px;font-size:13px;color:var(--text)}
-.dp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-size:13px;color:var(--muted)}
-.dp-foot .link,.dp-clear .link{font-size:13px;font-weight:600;color:var(--muted)}
-.dp-foot .link:hover,.dp-clear .link:hover{color:var(--text)}
+.dp-clear .link{font-size:13px;font-weight:600;color:var(--muted)}
+.dp-clear .link:hover{color:var(--text)}
 .dp-nav{display:flex;gap:8px}
 .dp-nav .btn svg{width:17px;height:17px}
+main .card.dayp{padding:16px 18px;margin-bottom:18px;max-width:900px}
+.dayp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.dayp-h b{display:block;font-size:17px}
+.dayp-h span{font-size:13px;color:var(--muted)}
+.dayp-h strong{font-size:32px;line-height:1;color:var(--ok);font-variant-numeric:tabular-nums}
+.dayp-bar{height:14px;margin-top:12px;border-radius:99px;background:rgba(127,127,150,.22);overflow:hidden}
+.dayp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#17b862,#3dfa8e);animation:dayfill .7s ease-out}
+.dayp.full .dayp-bar i{box-shadow:0 0 12px rgba(46,224,122,.8)}
+@keyframes dayfill{from{width:var(--from)}}
+@media (prefers-reduced-motion:reduce){.dayp-bar i{animation:none}}
 .wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
 main .wk .card{padding:18px}
 [data-theme="orbita"] .wk-day.today{border-color:rgba(255,74,61,.7)}
+[data-theme="orbita"] .wk-day.sel{border-color:var(--warn);box-shadow:0 0 0 2px rgba(255,194,77,.55)}
 .wk-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .wk-h b{font-size:19px;display:block}
 .wk-h span{font-size:12px;color:var(--muted)}
@@ -631,10 +642,9 @@ main .wk .card{padding:18px}
 .dp-late+.wk{margin-top:18px}
 main>.view>.dp-late{margin:0 0 18px}
 .dp-clear{margin-top:18px;text-align:center}
+@media (max-width:1180px){.ob{grid-template-areas:"p" "l" "r";grid-template-rows:auto}.ob-p .card.mp{transform:none;max-width:640px}}
 @media (max-width:600px){
-  .dp{padding:20px 16px}
-  .dp .dp-title{font-size:27px}
-  .dp-week{grid-template-columns:24px repeat(7,minmax(0,1fr)) 24px;gap:4px}
+  .mc{gap:4px}
   .dp-move span{display:none}
   .dp-item{gap:9px;padding:11px 9px}
   .dp-add input[type=time],.wk .dp-add input[type=time]{width:98px;padding-left:8px;padding-right:4px}
@@ -1238,7 +1248,8 @@ function viewOrbita() {
     <div class="card ob-w">${next ? `<div class="ob-pit"><div class="cd">${String(Math.max(daysTo(next.date), 0)).padStart(2, '0')}<small>GIORNI</small></div><div><div class="ob-k" style="color:#ff8a80">Pit stop</div><b>${esc(nextC?.name || '')}</b><span>${parse(next.date).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })}${next.time ? ' · ' + next.time : ''}${next.place ? ' · ' + esc(next.place) : ''}</span></div><button class="btn btn-ghost" data-go="appelli">Appelli →</button></div>`
       : `<div class="ob-pit"><div class="cd" style="color:var(--faint)">--</div><div><div class="ob-k">Pit stop</div><b>Nessun esame in programma</b><span>Aggiungi la data del prossimo appello.</span></div><button class="btn btn-primary" data-action="add-exam">${ICON.plus}Appello</button></div>`}${trace}</div>`;
 
-  return dayCard() + `<div class="ob">
+  return `<div class="ob">
+    <div class="ob-p">${miniPlan()}</div>
     <div class="ob-l">
       <span class="ob-live"><i></i>Live · giro ${curY} di ${maxY}</span>
       <h1>Rotta verso<br>la <em>laurea</em></h1>
@@ -1490,8 +1501,8 @@ function planItem(t, opt = {}) {
   return `<div class="dp-item ${t.done ? 'done' : ''} ${opt.next ? 'next' : ''}">
     <button type="button" class="check" data-toggle="${t.id}" aria-pressed="${!!t.done}" aria-label="${t.done ? 'Segna da fare' : 'Segna completata'}">${ICON.check}</button>
     ${t.time ? `<span class="dp-time">${esc(t.time)}</span>` : ''}
-    <button type="button" class="dp-txt" data-task="${t.id}" title="Modifica">${opt.next ? '<em>Prossima</em>' : ''}<b>${esc(t.text)}</b>${sub ? `<small>${sub}</small>` : ''}</button>
-    ${t.done ? '' : `<button type="button" class="dp-move" data-move="${t.id}" data-to="${to}" title="Sposta a ${lbl}" aria-label="Sposta a ${lbl}"><span>${lbl}</span>${ICON.right}</button>`}
+    <button type="button" class="dp-txt" ${opt.mini ? `data-open-day="${t.due}" title="Apri nel planner"` : `data-task="${t.id}" title="Modifica"`}>${opt.next ? '<em>Prossima</em>' : ''}<b>${esc(t.text)}</b>${sub ? `<small>${sub}</small>` : ''}</button>
+    ${t.done || opt.mini ? '' : `<button type="button" class="dp-move" data-move="${t.id}" data-to="${to}" title="Sposta a ${lbl}" aria-label="Sposta a ${lbl}"><span>${lbl}</span>${ICON.right}</button>`}
   </div>`;
 }
 
@@ -1510,38 +1521,50 @@ const lateBlock = (late) => !late.length ? '' : `<div class="dp-late">
   <div class="dp-late-h"><b>Rimaste indietro (${late.length})</b><button type="button" class="btn btn-ghost" data-action="carry-over">Porta tutte a oggi</button></div>
   ${late.map((t) => planItem(t, { late: true })).join('')}</div>`;
 
-function dayCard() {
-  const today = todayISO(), day = ui.day || today;
-  const tasks = S.todos.filter((t) => t.due === day), done = tasks.filter((t) => t.done).length;
-  const entries = dayEntries(day);
-  const nextId = day === today ? entries.find((x) => x.t && !x.t.done)?.t.id : null;
-  const undated = S.todos.filter((t) => !t.done && !t.due).length;
-  const allDone = tasks.length > 0 && done === tasks.length;
-  const strip = blockDays(day).map((k) => {
-    const ts = S.todos.filter((t) => t.due === k), open = ts.filter((t) => !t.done).length, ex = S.exams.some((e) => e.date === k);
-    const mark = open ? open : ts.length ? '✓' : ex ? '★' : '';
-    return `<button type="button" class="dp-d ${k === day ? 'sel' : ''} ${k === today ? 'today' : ''} ${ts.length && !open ? 'full' : ''}" data-pday="${k}" aria-pressed="${k === day}" aria-label="${longDay(k)}">
-      <span>${parse(k).toLocaleDateString('it-IT', { weekday: 'short' })}</span><b>${parse(k).getDate()}</b><i>${mark}</i></button>`;
+function miniPlan() {
+  const today = todayISO();
+  const open = S.todos.filter((t) => t.due === today && !t.done).sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+  const any = S.todos.some((t) => t.due === today);
+  const late = lateTasks().length;
+  const next = open[0];
+  const cells = Array.from({ length: 7 }, (_, i) => shiftISO(today, i)).map((k) => {
+    const ts = S.todos.filter((t) => t.due === k), n = ts.filter((t) => !t.done).length, ex = S.exams.some((e) => e.date === k);
+    const info = [n ? `${n} da fare` : ts.length ? 'tutto fatto' : '', ex ? 'appello' : ''].filter(Boolean).join(', ');
+    return `<button type="button" class="mc-d ${k === today ? 'today' : ''} ${ex ? 'ex' : ''}" data-open-day="${k}" title="${longDay(k)}${info ? ' · ' + info : ''}" aria-label="${longDay(k)}${info ? ', ' + info : ''}">
+      <small>${parse(k).toLocaleDateString('it-IT', { weekday: 'short' })}</small><span>${parse(k).getDate()}</span><i>${n ? '<b class="open"></b>' : ts.length ? '<b class="ok"></b>' : ''}${ex ? '<b class="exm"></b>' : ''}</i></button>`;
   }).join('');
-  return `<section class="card dp">
-    <div class="dp-top">
-      <div><div class="ob-k">${greeting()}${S.profile.name ? ', ' + esc(S.profile.name) : ''} · il tuo piano</div>
-        <h2 class="dp-title">${day === today ? 'Cosa fare oggi' : 'Piano di ' + dayName(day).toLowerCase()}</h2>
-        <div class="dp-date">${longDay(day)}</div></div>
-      ${tasks.length ? `<div class="dp-score"><b>${done}<small>/${tasks.length}</small></b><span>fatte</span></div>` : ''}
-    </div>
-    ${tasks.length ? `<div class="ob-bar"><i style="width:${(done / tasks.length) * 100}%"></i></div>` : ''}
-    <div class="dp-week"><button type="button" class="dp-arrow" data-pweek="-1" aria-label="Giorni precedenti">${ICON.left}</button>${strip}<button type="button" class="dp-arrow" data-pweek="1" aria-label="Giorni successivi">${ICON.right}</button></div>
-    ${allDone ? '<div class="dp-ok">✓ Tutto fatto: giornata chiusa.</div>' : ''}
-    <div class="dp-list">${entries.length ? entries.map((x) => x.t ? planItem(x.t, { next: x.t.id === nextId }) : planExam(x.e)).join('')
-      : `<div class="dp-empty">Niente in programma. Scrivi qui sotto la prima cosa da fare.</div>`}</div>
-    ${planAdd(day)}
-    ${day === today ? lateBlock(lateTasks()) : ''}
-    <div class="dp-foot">
-      ${day !== today ? `<button type="button" class="link" data-pday="${today}">← Torna a oggi</button>` : `<span>${undated ? `${undated} senza data` : ''}</span>`}
-      <button type="button" class="link" data-go="todo">Vedi tutti i giorni →</button>
-    </div>
+  const sum = [open.length ? `${open.length} da fare oggi` : any ? 'oggi tutto fatto ✓' : 'oggi libero', late ? `${late} in ritardo` : ''].filter(Boolean).join(' · ');
+  return `<section class="card mp">
+    <button type="button" class="mp-h" data-open-day="${today}"><span class="ob-k">Il tuo piano</span><span class="mp-sum">${sum}</span><span class="mp-go">Apri →</span></button>
+    <div class="mc">${cells}</div>
+    <button type="button" class="mp-next" data-open-day="${today}" ${next || any ? '' : 'data-focus="1"'}>${next ? `<em>Prossima</em><span>${next.time ? esc(next.time) + ' · ' : ''}${esc(next.text)}</span>` : `<span>${any ? 'Pianifica altro →' : '+ Pianifica la tua giornata'}</span>`}</button>
   </section>`;
+}
+
+// apre il planner sul giorno scelto
+function openDay(iso, focus) {
+  ui.day = iso === todayISO() ? null : iso; ui.view = 'todo'; location.hash = 'todo'; render();
+  const card = document.querySelector(`.wk-day[data-k="${iso}"]`); if (!card) return;
+  if (iso === todayISO()) window.scrollTo(0, 0); // si deve vedere anche la barra della giornata
+  else { card.style.scrollMarginTop = '16px'; card.scrollIntoView({ block: 'start' }); }
+  if (!focus) return;
+  const input = card.querySelector('.plan-add input[name=text]');
+  input?.scrollIntoView({ block: 'nearest' }); input?.focus({ preventScroll: true });
+}
+
+function dayProgress() {
+  const ts = S.todos.filter((t) => t.due === todayISO());
+  const done = ts.filter((t) => t.done).length;
+  const pct = ts.length ? Math.round((done / ts.length) * 100) : 0;
+  const from = ui.pct || 0;
+  ui.pct = pct;
+  const msg = !ts.length ? 'Niente in programma oggi: aggiungi la prima cosa da fare'
+    : done === ts.length ? 'Giornata completata ✓'
+    : `${done} di ${ts.length} completate`;
+  return `<div class="card dayp ${ts.length && done === ts.length ? 'full' : ''}">
+    <div class="dayp-h"><div><b>La giornata di oggi</b><span>${msg}</span></div><strong>${pct}%</strong></div>
+    <div class="dayp-bar" role="progressbar" aria-label="Percentuale svolta oggi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="--from:${from}%;width:${pct}%"></i></div>
+  </div>`;
 }
 
 function viewTodo() {
@@ -1555,11 +1578,12 @@ function viewTodo() {
     <div><div class="eyebrow">${range} · ${open} ancora da fare</div><h1>I tuoi <em>giorni</em></h1></div>
     <div class="dp-nav"><button type="button" class="btn btn-ghost" data-pweek="-1" aria-label="Giorni precedenti">${ICON.left}</button><button type="button" class="btn btn-ghost" data-pday="${today}">Da oggi</button><button type="button" class="btn btn-ghost" data-pweek="1" aria-label="Giorni successivi">${ICON.right}</button></div>
   </div>
+  ${dayProgress()}
   ${days.includes(today) ? lateBlock(lateTasks()) : ''}
   <div class="wk">
     ${days.map((k) => {
       const entries = dayEntries(k), ts = entries.filter((x) => x.t);
-      return `<div class="card wk-day ${k === today ? 'today' : ''}">
+      return `<div class="card wk-day ${k === today ? 'today' : ''} ${k === ui.day ? 'sel' : ''}" data-k="${k}">
         <div class="wk-h"><div><b>${dayName(k)}</b><span>${parse(k).getDate()} ${MONTHS[parse(k).getMonth()]}</span></div>${ts.length ? `<span class="chip">${ts.filter((x) => x.t.done).length}/${ts.length}</span>` : ''}</div>
         ${entries.map((x) => x.t ? planItem(x.t) : planExam(x.e)).join('')}
         ${planAdd(k, 'Aggiungi…')}
@@ -1764,11 +1788,12 @@ function toast(msg) {
 }
 
 document.addEventListener('click', (ev) => {
-  const el = ev.target.closest('[data-go],[data-action],[data-edit],[data-filter],[data-toggle],[data-del-todo],[data-close],[data-status],[data-color],[data-del-course],[data-cal],[data-day],[data-edit-exam],[data-del-exam],[data-switch],[data-lock-pick],[data-lock-back],[data-touch],[data-auth],[data-pday],[data-pweek],[data-task],[data-move],[data-del-task]');
+  const el = ev.target.closest('[data-go],[data-action],[data-edit],[data-filter],[data-toggle],[data-del-todo],[data-close],[data-status],[data-color],[data-del-course],[data-cal],[data-day],[data-edit-exam],[data-del-exam],[data-switch],[data-lock-pick],[data-lock-back],[data-touch],[data-auth],[data-pday],[data-pweek],[data-task],[data-move],[data-del-task],[data-open-day]');
   if (!el) return;
   const d = el.dataset;
   if (d.close !== undefined) { if (el.classList.contains('overlay') && ev.target !== el) return; closeModal(); return; }
-  if (d.go) return go(d.go);
+  if (d.go) { ui.day = null; return go(d.go); }
+  if (d.openDay) return openDay(d.openDay, !!d.focus);
   if (d.pday) { ui.day = d.pday === todayISO() ? null : d.pday; return rerender(); }
   if (d.pweek) {
     const a = blockStart(ui.day || todayISO()), k = shiftISO(a, +d.pweek > 0 ? 7 : -1);
